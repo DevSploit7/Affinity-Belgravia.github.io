@@ -15,6 +15,140 @@
   </style>
 </head>
 <body class="antialiased text-gray-800">
+   <!-- Sticky Discount Button -->
+    <button onclick="openModal()" class="fixed right-0 top-1/2 transform -translate-y-1/2 rotate-[-90deg] origin-bottom-right bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-sm px-4 py-2 rounded-full shadow-lg hover:from-blue-600 hover:to-indigo-700 transition-all duration-300 z-50">
+      Unlock Discounted Price List
+    </button>
+
+    <!-- Modal -->
+    <div id="leadModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+      <div class="bg-white rounded-2xl shadow-2xl p-6 w-[90%] max-w-md relative animate-fadeIn border border-blue-100">
+        <button onclick="closeModal()" class="absolute top-2 right-3 text-gray-500 hover:text-black text-2xl">&times;</button>
+        <h2 class="text-2xl font-extrabold mb-2 text-center text-blue-700">Grab Discounted Price List</h2>
+        <p class="text-sm text-gray-600 text-center mb-4">
+          Fill in your details to get <span class="font-medium text-blue-600">exclusive pricing</span> and access to <span class="italic">unlisted units</span>.
+        </p>
+        <form action="https://formsubmit.co/shaurya.rawat36@gmail.com" method="POST" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Your Name <span class="text-red-500">*</span></label>
+            <input type="text" name="name" required placeholder="John Doe" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Phone Number <span class="text-red-500">*</span></label>
+            <input type="tel" name="phone" required placeholder="9876543210" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Email (optional)</label>
+            <input type="email" name="email" placeholder="you@example.com" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400" />
+          </div>
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_autoresponse" value="Thanks for your interest. We'll reach out shortly with your exclusive price list and availability.">
+          <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-300">
+            Get My Discounted Price List
+          </button>
+        </form>
+      </div>
+    </div>
+<!-----------------pop-up-forum--------------------------->
+    <!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://kit.fontawesome.com/a2e0e6ad67.js" crossorigin="anonymous"></script>
+
+<!-- Lead Capture Modal -->
+<div id="lead-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-8 w-[90%] max-w-md relative shadow-xl">
+        
+        <!-- Close Button -->
+        <button id="close-modal" class="absolute top-4 right-4 text-black hover:text-gray-800">
+            <i class="fas fa-times text-2xl"></i>
+        </button>
+
+        <!-- Logo -->
+        <div class="text-center mb-4">
+            <img src="./images/logo-no-bg.avif" alt="Logo" class="w-24 mx-auto">
+        </div>
+
+        <h2 class="text-2xl font-bold text-blue-700 mb-3 text-center">Get Exclusive Listings!</h2>
+        <p class="text-gray-600 mb-6 text-center">Join our list for <span class="font-semibold text-blue-600">special prices</span> and <em>unlisted units</em>.</p>
+
+        <form id="lead-form" class="space-y-4">
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Name</label>
+                <input type="text" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Email</label>
+                <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Phone Number</label>
+                <input type="tel" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 rounded-lg transition duration-300">Subscribe Now</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Script -->
+<script>
+const leadModal = document.getElementById('lead-modal');
+const closeModalBtn = document.getElementById('close-modal');
+const leadForm = document.getElementById('lead-form');
+
+// Show after 2 seconds if not already shown in this session
+window.addEventListener('load', () => {
+    if (!sessionStorage.getItem('modalShown')) {
+        setTimeout(() => {
+            leadModal.classList.remove('hidden');
+        }, 2000);
+    }
+});
+
+// Close modal
+function closeLeadModal() {
+    leadModal.classList.add('hidden');
+    sessionStorage.setItem('modalShown', 'true');
+}
+
+closeModalBtn.addEventListener('click', closeLeadModal);
+
+// Close when clicking outside content
+leadModal.addEventListener('click', (e) => {
+    if (e.target === leadModal) {
+        closeLeadModal();
+    }
+});
+
+// On form submit
+leadForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you! We will reach out soon.');
+    closeLeadModal();
+    leadForm.reset();
+});
+</script>
+
+
+<!-- Auto Open Lead Popup -->
+<script>
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var leadModal = new bootstrap.Modal(document.getElementById('leadPopupModal'));
+      leadModal.show();
+    }, 2000); // 2 seconds after page load
+  });
+</script>
+<!-- JavaScript -->
+<script>
+  function openModal() {
+    document.getElementById('leadModal').classList.remove('hidden');
+  }
+  function closeModal() {
+    document.getElementById('leadModal').classList.add('hidden');
+  }
+</script>
+
   <!-- Header / Nav -->
   <header class="bg-black/60 text-white fixed w-full z-30">
     <div class="max-w-6xl mx-auto flex items-center justify-between p-4">
@@ -46,34 +180,490 @@
   </header>
 
   <!-- Hero -->
-<!-- Hero Section -->
-   
-<section class="bg-white">
-  <!-- Hero Image (using bg-hero styles) -->
-  <div class="w-full h-64 sm:h-96 bg-hero"></div>
+<!-- Hero -->
+<section class="h-screen flex items-center justify-center bg-cover bg-center text-white" style="background-image: url('./public/images/banner_2.jpg')">
+  <div class="text-center px-4">
+         </div>
+</section>
 
-  <!-- Text Content -->
-  <div class="max-w-6xl mx-auto p-6 text-center">
-    <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight accent">
-      Luxury Apartments on Patiala Road, Zirakpur
-    </h1>
-    <p class="mt-4 max-w-2xl mx-auto">
-      Affinity Belgravia offers thoughtfully designed 3 BHK and 4 BHK apartments,
-      duplex penthouses, and commercial spaces — close to Mohali & Chandigarh.
+<!-- About Section -->
+<section id="about" class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+    <img src="./public/images/affinity-belgravia-location-advantages-1024x745.webp" alt="About Affinity" class="rounded-lg shadow-lg">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">About Us</h2>
+      <p class="mb-4">Affinity Belgravia is a leading developer with a passion for delivering world-class properties. We focus on design excellence, sustainable practices, and exceptional customer experiences.</p>
+      <p>From concept to completion, our team ensures that every detail meets the highest standards of quality and craftsmanship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Video Slider -->
+    <!-- Header -->
+  <div class="flex flex-col text-center md:flex-row md:justify-between md:items-end mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 md:mb-0">
+      Luxury Like No Other
+    </h2>
+    <p class="text-base text-gray-600 md:max-w-[450px] lg:max-w-[560px] leading-relaxed">
+      Discover an extraordinary lifestyle in the prestigious Marbella Royce — a 42-story architectural masterpiece nestled in the heart of a pristine community, where luxury meets elevation.
+    </p>
+  </div>
+
+  <!-- Services Cards -->
+  <div class="flex gap-6 overflow-x-auto md:overflow-visible md:flex-wrap justify-center">
+    
+    <!-- Card 1 -->
+    <div class="flex flex-col gap-4 min-w-[260px] md:w-[30%] bg-white p-4 rounded-lg shadow-lg hover:shadow-xl transition duration-300">
+      <img
+        class="w-full h-56 object-cover rounded-md"
+        src="./public/images/bed3.png"
+        alt="Luxurious Interior"
+      />
+      <h3 class="text-xl font-semibold text-gray-900">
+        Luxurious Interior
+      </h3>
+      <p class="text-sm text-gray-600 leading-relaxed">
+        Designed by renowned Italian interior designers, each apartment features exquisite materials and exceptional finishes for unmatched comfort and style.
+      </p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="flex flex-col gap-4 min-w-[260px] md:w-[30%] bg-white p-4 rounded-lg shadow-lg hover:shadow-xl transition duration-300">
+      <img
+        class="w-full h-56 object-cover rounded-md"
+        src="./public/images/club_house.jpg"
+        alt="Tallest Residential Project"
+      />
+      <h3 class="text-xl font-semibold text-gray-900">
+        Exclusive Pool and clubhouse
+      </h3>
+      <p class="text-sm text-gray-600 leading-relaxed">
+        Enjoy unparalleled views from the tallest residential tower in the region — where every sunrise and sunset becomes a luxury experience.
+      </p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="flex flex-col gap-4 min-w-[260px] md:w-[30%] bg-white p-4 rounded-lg shadow-lg hover:shadow-xl transition duration-300">
+      <img
+        class="w-full h-56 object-cover rounded-md"
+        src="./public/images/commercial.jpg"
+        alt="Prime Location"
+      />
+      <h3 class="text-xl font-semibold text-gray-900">
+        Prime Location
+      </h3>
+      <p class="text-sm text-gray-600 leading-relaxed">
+        Strategically situated in Sector 83A, Mohali — adjoining IT City, Punjab — experience the convenience of modern living with exceptional connectivity.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+      <!-------------------------- Team Section --------------------------->
+    <section id="team" class="p-6 max-w-[1200px] mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
+  <!-- Left Image Panel -->
+  <div class="relative flex-1 w-full">
+    <div class="bg-[url('./public/images/affinitymaxmax.jpeg')] bg-cover bg-center h-[340px] lg:h-[500px] rounded-xl shadow-xl border-8 border-white flex items-end justify-center lg:justify-start lg:items-center">
+      <div class="absolute bottom-[-60px] lg:bottom-auto lg:right-[-60px] bg-white rounded-full shadow-lg p-2">
+        <img src="./public/images/logo.png" alt="Team Member" class="h-[160px] w-[160px] object-cover rounded-full border-4 border-white" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Content Panel -->
+  <div class="flex flex-col gap-6 flex-1 text-center lg:text-left">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
+      Plan a Site Visit
+    </h2>
+    <p class="text-gray-600 text-lg leading-relaxed">
+      Our experienced team is ready to guide you through every step — from exploring the property to understanding the financials.
     </p>
 
     <!-- Buttons -->
-    <div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
-      <a href="#contact" class="px-5 py-3 btn-accent rounded-md">
-        Request a Call Back
+    <div class="flex flex-col sm:flex-row gap-4 mt-4 sm:justify-start justify-center items-center">
+      <a href="tel:+917009869291" class="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg shadow-lg text-white font-semibold text-lg">
+        📞 Call: 7009869291
       </a>
-      <a href="https://www.youtube.com/@affinitybuildtech3029" target="_blank"
-         class="px-5 py-3 border border-gray-300 rounded-md">
-        Watch Show Home
+      <a href="https://wa.me/917009869291?text=Hi%2C%20I'm%20interested%20in%20Marbella%20Royce%20project" target="_blank" class="bg-green-600 hover:bg-green-700 transition px-6 py-3 rounded-lg shadow-lg text-white font-semibold text-lg">
+        💬 WhatsApp Us
       </a>
     </div>
   </div>
 </section>
+
+<!---------------------- Story Section ------------------------------>
+<section class="p-6 max-w-[1200px] mx-auto flex flex-col gap-8 md:flex-row-reverse items-center">
+  
+  <!-- Image -->
+  <img
+    src="./public/images/site-plan-of-affinity-BELGRAVIA-zirakpur.jpeg"
+    alt="Affinity Belgravia Story"
+    class="w-full max-w-[570px] rounded-lg shadow-lg border-8 border-white"
+  />
+  
+  <!-- Text Content -->
+  <div class="flex flex-col gap-4 flex-1 text-center md:text-left">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
+      Our Story – Who We Are
+    </h2>
+    <p class="text-gray-600 leading-relaxed text-base">
+      Affinity Belgravia is a landmark residential development in Zirakpur, designed to redefine modern luxury living in the Tricity region. Spread across a prime location with excellent connectivity to Chandigarh, Mohali, and the International Airport, it offers a perfect blend of convenience and exclusivity.
+      <br><br>
+      With meticulously planned 3 & 4 BHK homes, cutting-edge architecture, and world-class amenities, Affinity Belgravia is crafted for those who aspire to live in style. From serene green spaces to high-end finishes, every detail is thoughtfully curated to deliver comfort, elegance, and a truly premium lifestyle.
+    </p>
+    
+  </div>
+</section>
+<!-------------------------- Interior Quality and Craftsmanship Section -------------------------->
+<section id="interior-quality" class="py-20 px-6 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <!-- Heading -->
+    <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-900 mb-6">
+      Interior Craftsmanship & Quality
+    </h2>
+    <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-14">
+      At Affinity Belgravia, every detail is designed with precision, luxury, and comfort in mind. From spacious layouts to high-end finishes, our interiors create a lifestyle that’s as elegant as it is functional.
+    </p>
+
+    <!-- Grid Layout -->
+    <div class="grid gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Card 1 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/pooltable.jpg" alt="Clubhouse with Leisure Activities" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Clubhouse with Leisure Activities</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Fully equipped indoor games area</li>
+          <li>Comfortable lounge & networking spaces</li>
+          <li>Exclusive venue for resident events</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/tennis" alt="Tennis Court" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Tennis Court</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Professional-grade court surface</li>
+          <li>Ample seating for spectators</li>
+          <li>Perfect for casual and competitive play</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/home_slide1.jpg" alt="Green Area" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Green Area</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Lush landscaped gardens</li>
+          <li>Walking trails and seating nooks</li>
+          <li>Dedicated kids’ play lawns</li>
+        </ul>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/bedroom-a.avif" alt="Designer Lighting & Ceilings" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Designer Lighting & Ceilings</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Custom chandeliers and statement lighting</li>
+          <li>Smart lighting for mood control</li>
+          <li>Elegant false ceilings with cove lighting</li>
+        </ul>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/terrace .jpeg" alt="Alfrescos on Terrace" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Alfrescos on Terrace</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Stylish rooftop seating zones</li>
+          <li>Ambient lighting for evening gatherings</li>
+          <li>Scenic views of the city skyline</li>
+        </ul>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/commer.jpeg" alt="Commercial Space" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Commercial Space</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Retail and service outlets on-site</li>
+          <li>Convenient shopping within the community</li>
+          <li>Modern, glass-fronted design</li>
+        </ul>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/berd" alt="Italian Marble & Exclusive Interior" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Italian Marble & Exclusive Interior</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Imported marble flooring throughout</li>
+          <li>Luxurious textures and finishes</li>
+          <li>Elegant, timeless designs</li>
+        </ul>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/activities" alt="5 Star Lounge" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">5 Star Lounge</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Luxurious lounge-style seating</li>
+          <li>Warm, ambient lighting</li>
+          <li>Perfect for meetings and social events</li>
+        </ul>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/images2.jpeg" alt="Exclusive Modular Kitchen" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Exclusive Modular Kitchen</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Soft-close drawers and cabinets</li>
+          <li>Premium quartz or granite counters</li>
+          <li>Smart space utilization</li>
+        </ul>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/images.jpeg" alt="Allocated Sitting Areas" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Allocated Sitting Areas</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Comfortable benches and pergolas</li>
+          <li>Shaded relaxation areas</li>
+          <li>Serene spaces for leisure</li>
+        </ul>
+      </div>
+
+      <!-- Card 11 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/gym" alt="5 Star Gym" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">5 Star Gym</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>State-of-the-art fitness equipment</li>
+          <li>Dedicated cardio and strength zones</li>
+          <li>Personal training and yoga space</li>
+        </ul>
+      </div>
+
+      <!-- Card 12 -->
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all group">
+        <img src="./public/images/banquet" alt="5 Star Banquet" class="rounded-lg h-48 w-full object-cover mb-4 group-hover:scale-105 transition-transform duration-300" />
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">5 Star Banquet</h4>
+        <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+          <li>Spacious event hall with premium decor</li>
+          <li>Ideal for weddings, parties, and gatherings</li>
+          <li>Fully air-conditioned with catering facilities</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- CTA Button -->
+    <div class="text-center mt-16">
+      <a href="https://wa.me/917009869291?text=I%20want%20to%20know%20more%20about%20the%20interior%20quality%20at%20Affinity%20Belgravia"
+         target="_blank"
+         class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-full shadow-xl text-lg font-semibold transition">
+        💬 Enquire Now via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+
+      <!-----------------------------------Siteplan floorplans and Brochure--------------------------------->     
+
+<!-- Plans & Brochure Section -->
+<section class="px-5 py-16 bg-gray-100">
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h2 class="text-3xl font-bold mb-2">Explore Our Plans & Brochure</h2>
+    <p class="text-gray-600">Browse the complete site layout, floor designs, and download the brochure for detailed specifications.</p>
+  </div>
+
+  <div class="grid gap-8 grid-cols-1 md:grid-cols-3 max-w-6xl mx-auto">
+    <!-- Site Plan Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/site-plan-of-affinity-BELGRAVIA-zirakpur.jpeg" alt="Site Plan" class="w-full h-64 object-cover">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">Site-Plan</h3>
+        <a href="./pdfs/siteplan.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
+      </div>
+    </div>
+    <!-- Site Plan Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/3-BHK-Plan.png" alt="Site Plan" class="w-full h-64 object-cover">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">3-BHK-Plan</h3>
+        <a href="./pdfs/siteplan.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
+      </div>
+    </div>
+
+    <!-- Floor Plans Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/3-BHK-Servant-Plan.png" alt="Floor Plans" class="w-full h-64 object-cover">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">3-BHK-Servant-Plan</h3>
+        <a href="./pdfs/floorplans.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
+      </div>
+    </div>
+
+      <!-- Floor Plans Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/4-BHK-Servant-Plan.png" alt="Floor Plans" class="w-full h-64 object-cover">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">4-BHK-Servant-Plan</h3>
+        <a href="./pdfs/floorplans.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
+      </div>
+    </div>
+
+
+    <!-- Brochure Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/pdf-logo.png" alt="Brochure Preview" class="w-full h-64 object-cover filter blur-sm">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">Brochure</h3>
+        <a href="./public/images/brochuer.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!---------------------------Gallery Section-------------------------------------->
+
+<section id="gallery" class="py-16 px-5 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <!-- Heading -->
+    <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-6">
+      Project Gallery
+    </h2>
+    <p class="text-center text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-14">
+      Explore the stunning design, architecture, and luxury elements of Marbella Royce. These images capture the essence of premium living.
+    </p>
+
+    <!-- Responsive Gallery Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <!-- Image Item -->
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/int.jpeg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Interior View</span>
+        </div>
+      </div>
+
+      <!-- Repeat as needed -->
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/living.jpeg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Living Room</span>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/bedroom-a.avif" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Master Bedroom</span>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/images2.jpeg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Modular Kitchen</span>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/commercial.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Commercial Space</span>
+        </div>
+      </div>
+      
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/home_slide1.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Green Space</span>
+        </div>
+      </div>
+      
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/terrace .jpeg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Alfresco</span>
+        </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/images.jpeg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Exclusive Sitting area</span>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/club_house.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Exclusive Clubhouse/span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-14">
+      <a href="https://wa.me/917009869291?text=I%20want%20to%20book%20a%20site%20visit%20for%20Marbella%20Royce"
+         target="_blank"
+         class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full shadow-lg text-lg font-semibold transition">
+        📸 Book a Site Visit to See It Live
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<!-- Location / Contact Info -->
+<section id="location" class="max-w-6xl mx-auto py-12 px-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+    
+    <!-- Text Info -->
+    <div>
+      <h2 class="text-3xl font-bold text-gray-900">Location</h2>
+      <p class="mt-4 text-gray-700 leading-relaxed">
+        Affinity Belgravia, Zirakpur, Punjab — a prime address with seamless connectivity to Chandigarh, Mohali, and the International Airport, as well as key landmarks in the Tricity region.
+      </p>
+
+      <ul class="mt-6 space-y-2 text-base text-gray-700">
+        <li><strong>Phone:</strong> +91 7009869291</li>
+        <li><strong>Email:</strong> grandeurestate1@gmail.com</li>
+      </ul>
+
+      <div class="mt-6">
+        <a href="https://www.google.com/maps/search/?api=1&query=Affinity+Belgravia+Zirakpur" 
+           target="_blank" 
+           class="inline-block px-5 py-2 bg-blue-600 text-white font-medium rounded-lg shadow hover:bg-blue-700 transition-colors duration-200">
+          📍 Open in Maps
+        </a>
+      </div>
+    </div>
+    
+    <!-- Map Embed -->
+    <div>
+      <iframe 
+        class="w-full h-64 md:h-80 rounded-xl shadow-lg border border-gray-200"
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3429.671905192256!2d76.8224!3d30.6392!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390f93e3950b3c9f%3A0x5bfa0b7d5d339c6b!2sAffinity%20Belgravia%20Zirakpur!5e0!3m2!1sen!2sin!4v1693245661234!5m2!1sen!2sin">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+
+
     <!-- Projects / Product Mix -->
     <section id="projects" class="max-w-6xl mx-auto py-16 px-6">
       <div class="flex items-center justify-between">
@@ -124,78 +714,16 @@
       </div>
     </section>
 
-    <!-- Gallery -->
-    <section id="gallery" class="bg-gray-50 py-12">
-      <div class="max-w-6xl mx-auto px-6">
-        <h2 class="text-2xl font-bold">Gallery</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-          <img src="https://affinitybelgravia.com/assets/home/01.jpg" alt="gallery1" class="w-full h-40 object-cover rounded" />
-          <img src="https://affinitybelgravia.com/assets/home/02.jpg" alt="gallery2" class="w-full h-40 object-cover rounded" />
-          <img src="https://affinitybelgravia.com/assets/home/03.jpg" alt="gallery3" class="w-full h-40 object-cover rounded" />
-          <img src="https://affinitybelgravia.com/assets/home/04.jpg" alt="gallery4" class="w-full h-40 object-cover rounded" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Location / Contact info -->
-    <section id="location" class="max-w-6xl mx-auto py-12 px-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-        <div>
-          <h2 class="text-2xl font-bold">Location</h2>
-          <p class="mt-3 text-gray-700">NH-7, Near Airport Lights, Patiala Road, Zirakpur, Punjab. Strategically located near Mohali & Chandigarh.</p>
-
-          <ul class="mt-6 space-y-2 text-sm text-gray-700">
-            <li><strong>Phone:</strong> +91 80549 88088</li>
-            <li><strong>Email:</strong> info@affinitybuildtech.com</li>
-          </ul>
-
-          <div class="mt-6">
-            <a href="https://www.google.com/maps/search/?api=1&query=NH-7+Zirakpur" target="_blank" class="inline-block px-4 py-2 border rounded">Open in Maps</a>
-          </div>
-        </div>
-        <div>
-          <!-- Embedded map (lightweight) -->
-          <iframe class="w-full h-64 rounded" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Zirakpur%20Patiala%20Road&output=embed"></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact / Lead form -->
-    <section id="contact" class="bg-white py-12">
-      <div class="max-w-4xl mx-auto px-6">
-        <h2 class="text-2xl font-bold">Request a Call Back</h2>
-        <p class="text-sm text-gray-600 mt-2">Fill in your details and our sales team will get in touch.</p>
-
-        <!-- Simple form (replace action with your backend endpoint) -->
-        <form action="mailto:info@affinitybuildtech.com" method="post" enctype="text/plain" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <input name="name" required placeholder="Full name" class="p-3 border rounded" />
-          <input name="email" type="email" required placeholder="Email" class="p-3 border rounded" />
-          <input name="phone" type="tel" required placeholder="Phone number" class="p-3 border rounded" />
-          <input name="city" placeholder="City" class="p-3 border rounded" />
-          <select name="interestedIn" class="p-3 border rounded">
-            <option>Interested In</option>
-            <option>Cygnus - 3 BHK</option>
-            <option>Regus - 3+1 BHK</option>
-            <option>Magnus - 4+1 BHK</option>
-            <option>Duplex Penthouse</option>
-            <option>Commercial</option>
-          </select>
-          <div class="sm:col-span-2 text-right">
-            <button type="submit" class="px-6 py-3 btn-accent rounded">Request Call Back</button>
-          </div>
-        </form>
-
-      </div>
-    </section>
-
-  </main>
-
   <!-- Footer -->
   <footer class="bg-black text-white py-8">
     <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
       <div>
         <img src="https://affinitybelgravia.com/assets/NewLightLogo.png" alt="logo" class="h-16 mb-3" />
-        <p class="text-sm text-gray-300">Made with passion by <a href="https://www.zversal.com/" class="accent">Zversal</a> - <a href="https://www.maxreach.in/" class="accent">MaxReach</a></p>
+        <p>REREA: PBRERA-SAS79-REA0957 </p>
+        <p>CPRERA: PBRERA-HRY06-REA0254</p>
+        <br>
+        <p class="text-sm text-gray-300">© 2025 Marbella Royce. We are an authorized channel partner and not the project’s official builder. All information is for guidance only.</p>
+      
       </div>
       <div>
         <h4 class="font-semibold">Quick Links</h4>
@@ -208,8 +736,8 @@
       <div>
         <h4 class="font-semibold">Contact</h4>
         <p class="text-sm mt-3">NH-7, Near Airport Lights, Patiala Road, Zirakpur, Punjab</p>
-        <p class="text-sm mt-2">Phone: +91 80549 88088</p>
-        <p class="text-sm">Email: info@affinitybuildtech.com</p>
+        <p class="text-sm mt-2">Phone: +91 7009869291</p>
+        <p class="text-sm">Email: grandeurestate1@gmail.com</p>
       </div>
     </div>
   </footer>
